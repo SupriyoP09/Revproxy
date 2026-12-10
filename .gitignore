@@ -1,0 +1,19 @@
+# Secrets: never commit your real token
+.env
+
+# Compiled binaries
+bin/
+/revproxy
+/origin
+*.exe
+
+# Go test and coverage output
+*.test
+*.out
+coverage.txt
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
