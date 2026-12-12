@@ -26,7 +26,7 @@ func Load() (*Config, error) {
 		port = "8081" // default port if not set
 	}
 
-	raw := os.Getenv("ORIGINS_SERVERS")
+	raw := os.Getenv("ORIGIN_SERVERS")
 	if raw == "" {
 		raw = "http://127.0.0.1:8080,http://127.0.0.1:8081,http://127.0.0.1:8082"
 	}
