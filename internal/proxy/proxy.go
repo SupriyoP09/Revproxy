@@ -42,7 +42,7 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// creating a new request to forward to the selected backend server
 	u := target
 	u.Path = r.URL.Path
-	u.RawQuery = r.URL.RawQuery
+	u.RawPath = r.URL.RawPath
 	u.RawQuery = r.URL.RawQuery
 
 	// creating a new request with the same method, URL, and body as the original request
