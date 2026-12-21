@@ -10,7 +10,7 @@ import (
 // hold the everything the proxy needs to run
 type Config struct {
 	Port        string
-	SercetToken string
+	SecretToken string
 	Origins     []*url.URL
 }
 
@@ -43,7 +43,7 @@ func Load() (*Config, error) {
 
 	return &Config{
 		Port:        port,
-		SercetToken: token,
+		SecretToken: token,
 		Origins:     origins,
 	}, nil
 }

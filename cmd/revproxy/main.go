@@ -28,7 +28,7 @@ func main() {
 
 	var h http.Handler = proxy.New(balancer.New(cfg.Origins))
 	h = middleware.RateLimit(rate.NewLimiter(10, 20), h)
-	h = middleware.Auth(cfg.SercetToken, h)
+	h = middleware.Auth(cfg.SecretToken, h)
 	h = middleware.Logging(h)
 
 	srv := &http.Server{
