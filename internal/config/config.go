@@ -28,7 +28,7 @@ func Load() (*Config, error) {
 
 	raw := os.Getenv("ORIGIN_SERVERS")
 	if raw == "" {
-		raw = "http://127.0.0.1:8080,http://127.0.0.1:8081,http://127.0.0.1:8082"
+		raw = "http://127.0.0.1:8000,http://127.0.0.1:8001,http://127.0.0.1:8002"
 	}
 
 	var origins []*url.URL

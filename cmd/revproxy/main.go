@@ -42,7 +42,7 @@ func main() {
 
 	go func() {
 		log.Printf("Starting server on port %s", cfg.Port)
-		if err := srv.ListenAndServe(); err != nil && errors.Is(err, http.ErrServerClosed) {
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Printf("Server closed: %v", err)
 		}
 	}()
