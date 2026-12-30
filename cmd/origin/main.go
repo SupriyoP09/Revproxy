@@ -12,7 +12,7 @@ func main() {
 	flag.Parse()
 
 	// Health check endpoint
-	http.HandleFunc("/health", func (w http.ResponseWriter, r *http.Request)  {
+	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		fmt.Fprintln(w, "ok")
 	})

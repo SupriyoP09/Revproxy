@@ -5,13 +5,16 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"time"
 )
 
 // hold the everything the proxy needs to run
 type Config struct {
-	Port        string
-	SecretToken string
-	Origins     []*url.URL
+	Port           string
+	SecretToken    string
+	Origins        []*url.URL
+	HealthPath     string
+	HealthInterval time.Duration
 }
 
 // Load reads the configuration from environment variables and returns a Config struct.
@@ -41,9 +44,25 @@ func Load() (*Config, error) {
 		origins = append(origins, u)
 	}
 
+	healthPath := os.Getenv("HEALTH_CHECK_PATH")
+	if healthPath == "" {
+		healthPath = "/health"
+	}
+
+	interval := 5 * time.Second
+	if v := os.Getenv("HEALTH_CHECK_INTERVAL"); v != "" {
+		d, err := time.ParseDuration(v)
+		if err != nil || d <= 0 {
+			return nil, fmt.Errorf("invalid HEALTH_CHECK_INTERVAL: %q", v)
+		}
+		interval = d
+	}
+
 	return &Config{
-		Port:        port,
-		SecretToken: token,
-		Origins:     origins,
+		Port:           port,
+		SecretToken:    token,
+		Origins:        origins,
+		HealthPath:     healthPath,
+		HealthInterval: interval,
 	}, nil
 }
